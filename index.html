@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>जय भवानी बोकड मटण दुकान</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:#0e0b0b;
+  color:#fff;
+}
+
+/* LOGO */
+.logo-container{
+  text-align:center;
+  padding:35px 15px;
+  position:relative;
+}
+.logo-glow{
+  position:absolute;
+  width:220px;
+  height:220px;
+  background:radial-gradient(circle,rgba(212,175,55,.35),transparent 65%);
+  top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  animation:pulse 3s infinite;
+}
+.logo-text{
+  font-size:40px;
+  color:#d4af37;
+  letter-spacing:2px;
+  animation:shine 3s infinite;
+}
+.logo-tagline{
+  font-size:14px;
+  color:#ccc;
+  letter-spacing:1px;
+}
+
+@keyframes pulse{
+  50%{transform:translate(-50%,-50%) scale(1.15);}
+}
+@keyframes shine{
+  50%{text-shadow:0 0 20px #d4af37;}
+}
+
+/* SECTIONS */
+section{
+  padding:25px 18px;
+  max-width:500px;
+  margin:auto;
+}
+.card{
+  background:#1a1212;
+  border-radius:12px;
+  padding:20px;
+  box-shadow:0 0 20px rgba(212,175,55,.15);
+  margin-bottom:20px;
+}
+
+h2{
+  color:#d4af37;
+  margin-bottom:15px;
+  text-align:center;
+}
+
+input, select{
+  width:100%;
+  padding:10px;
+  margin:8px 0;
+  border-radius:6px;
+  border:none;
+}
+
+button{
+  width:100%;
+  padding:12px;
+  background:#d4af37;
+  color:#000;
+  font-weight:bold;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+.price{
+  margin-top:10px;
+  font-size:15px;
+  color:#ffd;
+}
+
+.note{
+  font-size:14px;
+  line-height:1.6;
+  border-left:4px solid #d4af37;
+  padding-left:10px;
+  margin-top:10px;
+}
+
+/* Sticky Buttons */
+.sticky{
+  position:fixed;
+  bottom:15px;
+  right:15px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.sticky a{
+  background:#25D366;
+  color:#fff;
+  padding:12px;
+  border-radius:50px;
+  text-decoration:none;
+  font-weight:bold;
+  text-align:center;
+}
+.call{
+  background:#b00020 !important;
+}
+
+/* Footer */
+footer{
+  text-align:center;
+  padding:15px;
+  font-size:13px;
+  color:#aaa;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGO -->
+<div class="logo-container">
+  <div class="logo-glow"></div>
+  <div class="logo-text">जय भवानी</div>
+  <div class="logo-tagline">ताजे • स्वच्छ • दर्जेदार बोकड मटण</div>
+</div>
+
+<!-- ORDER -->
+<section class="card">
+<h2>🛒 ऑनलाइन ऑर्डर</h2>
+
+<input type="text" id="name" placeholder="आपले नाव">
+<input type="text" id="address" placeholder="डिलिव्हरी पत्ता">
+
+<select id="weight" onchange="calculate()">
+  <option value="">वजन निवडा</option>
+  <option value="0.25">250 ग्रॅम</option>
+  <option value="0.5">500 ग्रॅम</option>
+  <option value="0.75">750 ग्रॅम</option>
+  <option value="1">1 किलो</option>
+  <option value="1.5">1.5 किलो</option>
+  <option value="2">2 किलो</option>
+  <option value="3">3 किलो</option>
+</select>
+
+<select id="payment" onchange="togglePayment()">
+  <option value="Cash on Delivery">Cash on Delivery</option>
+  <option value="UPI Online Payment">UPI Online Payment</option>
+</select>
+
+<div class="price" id="price"></div>
+
+<button onclick="order()">WhatsApp वर ऑर्डर करा</button>
+</section>
+
+<!-- PAYMENT (Hidden by default) -->
+<section class="card" id="upiSection" style="display:none;">
+<h2> Online Payment</h2>
+<p>Google Pay / PhonePe / Paytm वापरून QR स्कॅन करा</p>
+
+<img src="upi-qr.png" width="200" style="display:block;margin:auto;">
+
+<div class="note">
+<strong>टीप:</strong><br>
+जर आपण <b>Online Payment</b> केले असेल,<br>
+तर कृपया <b>पेमेंटचा Screenshot WhatsApp वर पाठवा.</b>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section class="card">
+<h2>ℹ️ आमच्याबद्दल</h2>
+<p>
+आम्ही ताजे, स्वच्छ व दर्जेदार बोकड मटण पुरवतो.<br>
+स्थानिक विश्वास आणि वर्षांचा अनुभव.
+</p>
+<p><b>मालक:</b> लखन आदमाने</p>
+</section>
+
+<!-- MAP -->
+<section class="card">
+<h2> पत्ता</h2>
+<p>देशमुख गल्ली, नातेपुते</p>
+<iframe src="https://maps.google.com/maps?q=Natepute&t=&z=13&ie=UTF8&iwloc=&output=embed"
+width="100%" height="200"></iframe>
+</section>
+
+<footer>
+© जय भवानी बोकड मटण दुकान
+</footer>
+
+<!-- STICKY BUTTONS -->
+<div class="sticky">
+<a href="https://wa.me/919156846884">WhatsApp</a>
+<a href="tel:9156846884" class="call">Call</a>
+</div>
+
+<script>
+const rate = 800;
+
+function calculate(){
+  let w = document.getElementById("weight").value;
+  if(w){
+    document.getElementById("price").innerHTML =
+    "दर: ₹800 प्रति किलो<br>एकूण रक्कम: ₹" + (w*rate);
+  }
+}
+
+function togglePayment(){
+  let pay = document.getElementById("payment").value;
+  let upi = document.getElementById("upiSection");
+  upi.style.display = (pay === "UPI Online Payment") ? "block" : "none";
+}
+
+function order(){
+  let n = name.value;
+  let a = address.value;
+  let w = weight.value;
+  let p = payment.value;
+  let t = w*rate;
+
+  let msg =
+` जय भवानी बोकड मटण दुकान
+नाव: ${n}
+वजन: ${w} किलो
+दर: ₹800/kg
+एकूण: ₹${t}
+पेमेंट: ${p}
+पत्ता: ${a}`;
+
+  window.open("https://wa.me/919156846884?text="+encodeURIComponent(msg));
+}
+</script>
+
+</body>
+</html>
